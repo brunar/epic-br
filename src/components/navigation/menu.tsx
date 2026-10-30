@@ -302,6 +302,10 @@ const SECTIONS = [
         href: '/performance/transitions',
         label: 'Transitions',
       },
+      {
+        href: 'https://github.com/brunar/epic-br/tree/main/src/app/performance/expensive-calculations',
+        label: 'expensive-calculations',
+      },
     ],
   },
 ] as const satisfies readonly Section[];

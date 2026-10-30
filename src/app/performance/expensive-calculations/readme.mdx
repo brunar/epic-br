@@ -1,0 +1,44 @@
+# Expensive Calculations
+
+```tsx
+function Distance({ x, y }) {
+  const distance = calculateDistance(x, y);
+
+  return (
+    <div>
+      The distance between {x} and {y} is {distance}.
+    </div>
+  );
+}
+```
+
+useMemo prevents that calculation being called unnecessarily.
+It will only be called if X and Y are changed.
+
+```tsx
+function Distance({ x, y }) {
+  const distance = useMemo(() => calculateDistance(x, y), [x, y]);
+
+  return (
+    <div>
+      The distance between {x} and {y} is {distance}.
+    </div>
+  );
+}
+```
+
+## Measuring Performance
+
+The development build is slower than the production build, so always evaluate performance in production mode.
+
+```sh nonumber
+
+npm run build
+
+```
+
+```sh nonumber
+
+npm run preview
+
+```

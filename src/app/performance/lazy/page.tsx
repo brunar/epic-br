@@ -27,7 +27,7 @@ const LazyPage = () => {
         }}
       >
         <label
-          style={{ marginBottom: '1rem', backgroundColor: 'red' }}
+          style={{ marginBottom: '1rem', backgroundColor: 'lightgray' }}
           onFocus={loadGlobe}
           onPointerEnter={loadGlobe}
         >
