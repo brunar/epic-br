@@ -3,7 +3,14 @@ import { useSyncExternalStore } from 'react';
 
 function makeMediaQueryStore(mediaQuery: string) {
   function getSnapshot() {
+    if (typeof window === 'undefined') {
+      return false;
+    }
     return window.matchMedia(mediaQuery).matches;
+  }
+
+  function getServerSnapshot() {
+    return false;
   }
 
   function subscribe(callback: () => void) {
@@ -14,7 +21,7 @@ function makeMediaQueryStore(mediaQuery: string) {
     };
   }
   return function useMediaQuery() {
-    return useSyncExternalStore(subscribe, getSnapshot);
+    return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   };
 }
 

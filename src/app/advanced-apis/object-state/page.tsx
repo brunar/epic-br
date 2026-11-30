@@ -1,8 +1,8 @@
 'use client';
 import { useReducer, useState } from 'react';
 
-type State = { count: number };
-type Action = State;
+type State = { count: number; someOtherState?: string };
+type Action = Partial<State>;
 
 function countReducer(state: State, action: Action) {
   return { ...state, ...action }; // *** Best way *** to add the spread operator

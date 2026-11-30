@@ -7,7 +7,7 @@ import React, {
   useTransition,
 } from 'react';
 import { useFormStatus } from 'react-dom';
-import { ErrorBoundary } from 'react-error-boundary';
+import { ErrorBoundary, FallbackProps } from 'react-error-boundary';
 import { type Ship, getShip, createShip, imgSrc } from '@/utils/suspense/ship2';
 import { useSpinDelay } from 'spin-delay';
 
@@ -158,10 +158,11 @@ function fileToDataUrl(file: File) {
 }
 
 function FormErrorFallback({ error, resetErrorBoundary }: FallbackProps) {
+  const errorMessage = error instanceof Error ? error.message : String(error);
   return (
     <div role="alert">
       There was an error:{' '}
-      <pre style={{ color: 'red', whiteSpace: 'normal' }}>{error.message}</pre>
+      <pre style={{ color: 'red', whiteSpace: 'normal' }}>{errorMessage}</pre>
       <button onClick={resetErrorBoundary}>Try again</button>
     </div>
   );

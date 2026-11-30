@@ -21,13 +21,21 @@ function subscribeToGeolocation(callback: () => void) {
 }
 
 function getGeolocationSnapshot() {
+  if (typeof navigator === 'undefined') {
+    return { status: 'unavailable' as const };
+  }
   return location;
+}
+
+function getGeolocationServerSnapshot() {
+  return { status: 'unavailable' as const };
 }
 
 function MyLocation() {
   const location = useSyncExternalStore(
     subscribeToGeolocation,
     getGeolocationSnapshot,
+    getGeolocationServerSnapshot,
   );
 
   return (

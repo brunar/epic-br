@@ -112,9 +112,9 @@ export default function OptimizeContextPage() {
       <p className="mb-4">
         Instead of having a single value, you actually have two values, one for
         the setters and one for the state. And then you have two separate
-        contexts, one context for the state, one context for the setters. That's
-        the idea behind splitting context. Only need if you have two much things
-        going on in your context value.
+        contexts, one context for the state, one context for the setters. That
+        is the idea behind splitting context. Only need if you have two much
+        things going on in your context value.
       </p>
 
       <FooterProvider>

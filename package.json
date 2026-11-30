@@ -2,11 +2,14 @@
   "name": "epicbruna",
   "version": "0.1.0",
   "private": true,
+  "homepage": "https://labs.brunajs.com/",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "start": "node .next/standalone/server.js",
+    "build:deploy": "yarn build && cp -r .next/static .next/standalone/.next/ && cp -r public .next/standalone/",
+    "start-server": "pm2 restart brunajslabs"
   },
   "dependencies": {
     "@epic-web/invariant": "^1.0.0",

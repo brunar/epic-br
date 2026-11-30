@@ -59,9 +59,9 @@ function SearchParamsProvider({ children }: { children: React.ReactNode }) {
   const searchParamsTuple = [searchParams, setSearchParams] as const;
 
   return (
-    <SearchParamsContext value={searchParamsTuple}>
+    <SearchParamsContext.Provider value={searchParamsTuple}>
       {children}
-    </SearchParamsContext>
+    </SearchParamsContext.Provider>
   );
 }
 

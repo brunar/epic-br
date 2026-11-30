@@ -1,5 +1,5 @@
 'use client';
-import { ErrorBoundary } from 'react-error-boundary';
+import { ErrorBoundary, FallbackProps } from 'react-error-boundary';
 
 const OnlineForm = () => {
   //   function logFormData(formData: FormData) {
@@ -135,10 +135,13 @@ const FormPage = () => {
   //   }
 
   function ErrorFallback(props: FallbackProps) {
-    <div role="alert">
-      <p>Something went wrong:</p>
-      <pre>{props.error.message}</pre>
-    </div>;
+    const error = props.error as Error;
+    return (
+      <div role="alert">
+        <p>Something went wrong:</p>
+        <pre>{error.message}</pre>
+      </div>
+    );
   }
 
   return (

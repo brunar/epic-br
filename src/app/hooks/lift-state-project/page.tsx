@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import {
   type BlogPost,
@@ -15,8 +15,8 @@ function useQueryParam(name: string) {
   return searchParams.get(name) ?? '';
 }
 
-// Parent Component - Data Query
-export default function App() {
+// Wrapper component that uses useSearchParams
+function AppContent() {
   const urlQuery = useQueryParam('query');
   const [query, setQuery] = useState(urlQuery);
 
@@ -30,6 +30,15 @@ export default function App() {
       <Form query={query} setQuery={setQuery} />
       <MatchingPosts query={query} />
     </div>
+  );
+}
+
+// Parent Component - Data Query
+export default function App() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <AppContent />
+    </Suspense>
   );
 }
 

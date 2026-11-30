@@ -1,7 +1,7 @@
 'use client';
 //import { createRoot } from "react-dom/client";
 import { generateGradient, getMatchingPosts } from '@/shared/blog-posts';
-import { useState } from 'react';
+import { useState, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 
 function getInitialQuery(searchParams: ReturnType<typeof useSearchParams>) {
@@ -9,7 +9,7 @@ function getInitialQuery(searchParams: ReturnType<typeof useSearchParams>) {
   return searchParams.get('query') ?? ''; // ?? "" this means it can fallback if is a empty string
 }
 
-export default function UseStatePage() {
+function UseStatePageContent() {
   //const [isBoolean, setIsBoolean] = useState(true);
   //const [isObj, setIsObj] = useState({});
   //const [isArray, setIsArray] = useState([]);
@@ -93,6 +93,14 @@ export default function UseStatePage() {
       {/* 🐨 pass the query state as a prop */}
       <MatchingPosts query={query} />
     </>
+  );
+}
+
+export default function UseStatePage() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <UseStatePageContent />
+    </Suspense>
   );
 }
 
